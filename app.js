@@ -1,6 +1,18 @@
 const resultsDiv = document.getElementById("results");
 const fetchButton = document.getElementById("fetchButton");
 const themeToggleButton = document.getElementById("themeToggle");
+const compareModeCheckbox = document.getElementById("compareMode");
+const username2Input = document.getElementById("username2");
+const modeHint = document.getElementById("modeHint");
+
+compareModeCheckbox.addEventListener("change", () => {
+  const enabled = compareModeCheckbox.checked;
+  username2Input.disabled = !enabled;
+  modeHint.innerHTML = enabled
+    ? "Shows users who follow <em>both</em> of you, and users whom <em>both</em> of you follow."
+    : "Shows users who follow you <em>and</em> whom you follow back.";
+  if (!enabled) username2Input.value = "";
+});
 
 // Mock data for fallback
 const mockUsers = Array.from({ length: 10 }, (_, i) => ({
@@ -162,11 +174,17 @@ async function findMutualFollowers(usernames) {
 
 // Event listeners
 fetchButton.addEventListener("click", () => {
-  const usernameInput = document.getElementById("username").value.trim();
-  if (!usernameInput) {
-    resultsDiv.innerHTML = "<p>Please enter at least one username.</p>";
+  const user1 = document.getElementById("username").value.trim();
+  if (!user1) {
+    resultsDiv.innerHTML = "<p>Please enter a GitHub username.</p>";
     return;
   }
+  const user2 = compareModeCheckbox.checked ? username2Input.value.trim() : "";
+  if (compareModeCheckbox.checked && !user2) {
+    resultsDiv.innerHTML = "<p>Please enter a second username for comparison.</p>";
+    return;
+  }
+  const usernameInput = user2 ? `${user1},${user2}` : user1;
   findMutualFollowers(usernameInput);
 });
 

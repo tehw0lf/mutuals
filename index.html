@@ -95,14 +95,59 @@
       .results-section {
         margin-bottom: 2rem;
       }
+      .input-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+      .input-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .mode-hint {
+        font-size: 0.85rem;
+        color: #888;
+        margin: 0;
+      }
+      .compare-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+      }
+      #username2 {
+        transition: opacity 0.2s ease;
+      }
+      #username2:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
     </style>
   </head>
   <body>
     <h1>GitHub Mutual Followers</h1>
     <button id="themeToggle" class="theme-toggle">Toggle Dark Mode</button>
-    <input type="text" id="username" placeholder="Enter GitHub username(s)" />
-    <button id="fetchButton">Fetch Mutual Followers</button>
+
+    <div class="input-area">
+      <div class="input-row">
+        <input type="text" id="username" placeholder="GitHub username" />
+        <button id="fetchButton">Find Mutuals</button>
+      </div>
+      <div class="compare-row">
+        <input type="checkbox" id="compareMode" />
+        <label for="compareMode">Compare with another user</label>
+      </div>
+      <input type="text" id="username2" placeholder="Second GitHub username" disabled />
+      <p class="mode-hint" id="modeHint">
+        Shows users who follow you <em>and</em> whom you follow back.
+      </p>
+    </div>
+
     <div id="results"></div>
+
     <script src="app.js"></script>
   </body>
 </html>
