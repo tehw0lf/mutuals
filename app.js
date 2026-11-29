@@ -14,15 +14,6 @@ compareModeCheckbox.addEventListener("change", () => {
   if (!enabled) username2Input.value = "";
 });
 
-// Mock data for fallback
-const mockUsers = Array.from({ length: 10 }, (_, i) => ({
-  login: `mockUser${i + 1}`,
-  avatar_url: `https://via.placeholder.com/60?text=User${i + 1}`,
-  html_url: `https://example.com/mockUser${i + 1}`,
-}));
-const mockFollowers = mockUsers.slice(0, 7);
-const mockFollowing = mockUsers.slice(3, 10);
-
 // Function to fetch paginated data from GitHub API
 async function fetchGitHubData(endpoint) {
   let results = [];
@@ -32,7 +23,7 @@ async function fetchGitHubData(endpoint) {
     if (!response.ok) {
       throw new Error(
         response.status === 403
-          ? "Rate limit exceeded"
+          ? "Rate limit exceeded. Please try again later."
           : `API error: ${response.status}`
       );
     }
@@ -154,21 +145,7 @@ async function findMutualFollowers(usernames) {
       displaySection("Mutual Following:", mutualFollowing);
     }
   } catch (error) {
-    // Fallback to mock data on API failure
-    if (error.message.includes("Rate limit exceeded")) {
-      resultsDiv.innerHTML = "<p>Rate limit exceeded. Showing mock data.</p>";
-      if (usernames.split(",").length === 1) {
-        displayResults("", mockFollowers);
-      } else {
-        const mutualFollowers = mockFollowers.filter((f) =>
-          mockFollowing.some((followed) => followed.login === f.login)
-        );
-        displaySection("Mutual Followers:", mutualFollowers);
-        displaySection("Mutual Following:", mockFollowing);
-      }
-    } else {
-      resultsDiv.innerHTML = `<p>Error: ${error.message}</p>`;
-    }
+    resultsDiv.innerHTML = `<p>Error: ${error.message}</p>`;
   }
 }
 
