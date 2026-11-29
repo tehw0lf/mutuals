@@ -27,7 +27,7 @@ Dark/light toggle via `body.dark` CSS class. Also responds to `postMessage` even
 
 ### Rate limiting
 
-Falls back to hardcoded mock data when the GitHub API returns 403 (rate limit exceeded).
+When the GitHub API returns 403 (rate limit exceeded) the page shows an error message. It never shows placeholder users.
 
 ## Development
 
